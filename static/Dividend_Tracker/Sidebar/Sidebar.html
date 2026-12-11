@@ -1,28 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test</title>
-    <link rel="stylesheet" href="sidebar.css">
-    <script src="sidebar.js" defer></script>
-</head>
-<body>
 
-<button class="toggle-btn" onclick="toggleSidebar()">☰</button>
 
-<div class="sidenav" id="sidenav">
-    <div class="menu">
-        <a href="../Portfolio/Portfolio.html"><span>Portfolio</span></a>
-        <a href="../Review/Review.html"><span>Review Stock</span></a>
-        <a href="../Watchlist/Watchlist.html"><span>Watchlist</span></a>
-        <a href="../Dividends/Dividend.html"><span>Dividends</span></a>
-        <a href="../AI_Chat/Chat.html"><span>AI</span></a>
-        <a href="https://earningshub.com/earnings-calendar/this-week"><span>Earnings</span></a>
-        <a href="https://edition.cnn.com/markets/fear-and-greed"><span>Fear/Greed Index</span></a>
-        <a href="../../DCF_calc/DCF_Calculator.html"><span>Out</span></a>
-    </div>
-</div>
+    <!-- Sidebar toggle -->
+    <button
+        class="toggle-btn"
+        id="sidebarToggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="sidenav"
+    >
+        <span class="toggle-icon">☰</span>
+    </button>
 
-</body>
-</html>
+    <!-- Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidenav" id="sidenav">
+
+        <!-- Brand -->
+        <div class="sidebar-header">
+
+            <a href="../Portfolio/Portfolio.html" class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2">
+                        <path d="M3 17l6-6 4 4 8-8"/>
+                        <path d="M15 7h6v6"/>
+                    </svg>
+                </div>
+
+                <div class="brand-text">
+                    <span class="brand-name">Dividend</span>
+                    <span class="brand-subtitle">TRACKER</span>
+                </div>
+            </a>
+
+            <button class="close-btn" id="sidebarClose"
+                    aria-label="Close navigation">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- Navigation -->
+        <nav class="menu" aria-label="Main navigation">
+
+            <!-- Main -->
+            <div class="nav-section">
+
+                <span class="section-label">MAIN</span>
+
+                <a href="../Portfolio/Portfolio.html" class="nav-link">
+                    
+                    <span>Portfolio</span>
+                </a>
+
+                <a href="../Review/Review.html" class="nav-link">
+                    
+                    <span>Review Stock</span>
+                </a>
+
+                <a href="../Watchlist/Watchlist.html" class="nav-link">
+                   
+                    <span>Watchlist</span>
+                </a>
+
+                <a href="../Dividends/Dividend.html" class="nav-link">
+                    
+                    <span>Dividends</span>
+                </a>
+
+            </div>
+
+            <!-- Intelligence -->
+            <div class="nav-section">
+
+                <span class="section-label">INTELLIGENCE</span>
+
+                <a href="../AI_Chat/Chat.html" class="nav-link">
+                    
+                    <span>AI Assistant</span>
+                    <span class="nav-badge">AI</span>
+                </a>
+
+                <a href="https://earningshub.com/earnings-calendar/this-week"
+                   class="nav-link external-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    
+                    <span>Earnings Calendar</span>
+                    
+                </a>
+
+                <a href="https://edition.cnn.com/markets/fear-and-greed"
+                   class="nav-link external-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    
+                    <span>Fear & Greed Index</span>
+                    
+                </a>
+
+            </div>
+
+            <!-- Tools -->
+            <div class="nav-section">
+
+                <span class="section-label">TOOLS</span>
+
+                <a href="https://www.markedlab.com/"
+                   class="nav-link">
+                    
+                    <span>DCF Calculator</span>
+                </a>
+
+            </div>
+
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <div class="footer-indicator"></div>
+            <span>Investment Intelligence</span>
+        </div>
+
+    </aside>

@@ -1,81 +1,1055 @@
-body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    margin: 0;
+
+:root {
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text-primary: #172033;
+    --text-secondary: #8992a3;
+    --border: #e9edf3;
+
+    --green: #16a36a;
+    --red: #e05252;
+    --blue: #5378e8;
 }
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+/* Header */
 
 .main-header {
-   width: 100%;
-   height: 8%;
-   background-color: rgb(18, 18, 18);
-   position: fixed;
-   top: 0;
-   left: 0;
-   z-index: 2000;
-}
-
-table {
-    border-collapse: collapse;
     width: 100%;
-    margin: 20px 0;
-    overflow-x: auto;
-    display: block;
+    height: 65px;
+    background: #ffffff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
 }
 
-th, td {
-    padding: 10px;
-    border: 1px solid #ddd;
-    text-align: left;
-    word-wrap: break-word;
+/* Main page */
+
+.dividend-page {
+    width: min(1500px, 94%);
+    margin: 105px auto 50px;
+    padding: 0 10px;
 }
 
-th {
-    background-color: #f4f4f4;
+/* Page heading */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
 }
 
-h2 {
-    text-align: center;
+.eyebrow {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
 }
 
-.content {
-    border: 2px solid black;
-    border-radius: 50px;
-    padding: 40px 20px 20px 20px;
+.page-heading h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.8px;
+}
+
+.page-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 9px;
+}
+
+.income-badge {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
     background: white;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    margin-top: 5%;
-
-    width: 90%;
-    margin-left: auto;
-    margin-right: auto;
-
-    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: #657086;
+    font-size: 12px;
+    font-weight: 600;
 }
 
-#dividendTable, #dividendCalender {
-    border-collapse: collapse;
-    width: 90%;
-    margin: 0 auto;
+.income-indicator {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+}
+
+/* Section headings */
+
+.section-heading {
+    margin-bottom: 17px;
+}
+
+.section-heading h2,
+.calendar-heading h2 {
+    font-size: 18px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.section-heading p,
+.calendar-heading p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 7px 0 0;
+}
+
+/* Income cards */
+
+.income-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.income-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.income-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(25, 40, 70, 0.06);
+}
+
+.income-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.income-card-top > span {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.income-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.income-icon.green {
+    background: #e8f8f0;
+    color: var(--green);
+}
+
+.income-icon.blue {
+    background: #edf1ff;
+    color: var(--blue);
+}
+
+.income-icon.purple {
+    background: #f3edff;
+    color: #9064d8;
+}
+
+.income-icon.orange {
+    background: #fff3e7;
+    color: #dc8a37;
+}
+
+.income-icon.teal {
+    background: #e7f8f7;
+    color: #199b91;
+}
+
+.income-card h2 {
+    font-size: 25px;
+    margin: 18px 0 6px;
+    letter-spacing: -0.7px;
+    font-weight: 700;
+}
+
+.annual-card h2 {
+    color: var(--green);
+}
+
+.income-description {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Payment statistics */
+
+.payment-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0 30px;
+}
+
+.payment-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.stat-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.stat-icon.blue {
+    color: var(--blue);
+    background: #edf1ff;
+}
+
+.stat-icon.green {
+    color: var(--green);
+    background: #e8f8f0;
+}
+
+.stat-icon.orange {
+    color: #dc8a37;
+    background: #fff3e7;
+}
+
+.stat-icon.purple {
+    color: #9064d8;
+    background: #f3edff;
+}
+
+.payment-stat span {
     display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.payment-stat h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Calendar */
+
+.calendar-container {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(25, 40, 70, 0.025);
+}
+
+.calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 23px 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.calendar-heading .eyebrow {
+    margin-bottom: 7px;
+}
+
+.calendar-count {
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #657086;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Calendar table */
+
+.table-wrapper {
+    width: 100%;
     overflow-x: auto;
 }
 
-#dividendTable th, #dividendTable td {
-    padding: 0.75rem 6.87rem;
-    border: 1px solid #ccc;
-    text-align: center;
-    font-weight: bold;
-    font-size: 1em;
-    background-color: #f9f9f9;
+#dividendCalender {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
 }
 
-#dividendCalender th, #dividendCalender td {
-    padding: 0.75rem 4.03rem;
-    border: 1px solid #ccc;
+#dividendCalender th {
+    padding: 16px 18px;
+    background: #fafbfd;
+    color: #8b94a5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+#dividendCalender td {
+    padding: 17px 18px;
+    font-size: 12px;
+    color: #475268;
+    border-bottom: 1px solid #f0f2f6;
+    white-space: nowrap;
+}
+
+#dividendCalender tbody tr:hover {
+    background: #f9fbff;
+}
+
+#dividendCalender tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Stock identity */
+
+.stock-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stock-ticker {
+    color: #273b66;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.stock-ticker:hover {
+    color: var(--blue);
+}
+
+.stock-name {
+    color: #929bad;
+    font-size: 11px;
+}
+
+/* Dividend payment */
+
+.payment-value {
+    color: var(--green) !important;
+    font-weight: 700;
+}
+
+.yield-value {
+    font-weight: 600;
+    color: #16875c !important;
+}
+
+/* Status badges */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-badge.paid {
+    color: #16875c;
+    background: #e8f8f0;
+}
+
+.status-badge.upcoming {
+    color: #c17a27;
+    background: #fff3e5;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Empty/loading state */
+
+.table-message {
+    display: none;
+    padding: 45px 20px;
     text-align: center;
-    font-weight: bold;
-    font-size: 1em;
-    background-color: #f9f9f9;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Footer */
+
+.calendar-footer {
+    padding: 15px 25px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+
+
+
+/* ==========================================
+   Monthly dividend calendar
+========================================== */
+
+.monthly-calendar-container {
+    margin-top: 25px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(25, 40, 70, 0.025);
+}
+
+/* Calendar heading */
+
+.monthly-calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 23px 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.monthly-calendar-heading h2 {
+    font-size: 18px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.monthly-calendar-heading p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 7px 0 0;
+}
+
+/* Month navigation */
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.calendar-navigation span {
+    min-width: 125px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #27344d;
+}
+
+.calendar-nav-btn {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #59667b;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.calendar-nav-btn:hover {
+    background: #edf1ff;
+    color: var(--blue);
+    border-color: #dce4ff;
+}
+
+/* Calendar content */
+
+.monthly-calendar-content {
+    padding: 20px 24px;
+    overflow-x: auto;
+}
+
+.calendar-weekdays,
+.monthly-calendar-grid {
+    min-width: 700px;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekdays {
+    margin-bottom: 10px;
+}
+
+.calendar-weekdays div {
+    text-align: center;
+    color: #929bad;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 10px;
+}
+
+/* Individual days */
+
+.calendar-day {
+    min-height: 125px;
+    padding: 9px;
+    border: 1px solid #edf0f5;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: background 0.2s ease;
+}
+
+.calendar-day:hover {
+    background: #fafbff;
+}
+
+.calendar-day.other-month {
+    background: #fafbfd;
+    border-color: #f1f3f7;
+}
+
+.calendar-day-number {
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #58647a;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 50%;
+}
+
+/* Today's date */
+
+.calendar-day.today .calendar-day-number {
+    background: var(--blue);
+    color: #ffffff;
+}
+
+/* Payment entries */
+
+.calendar-payment {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px;
+    border-radius: 7px;
+    border-left: 3px solid transparent;
+    min-width: 0;
+}
+
+.calendar-payment-ticker {
+    font-size: 11px;
+    font-weight: 700;
+    color: #27344d;
+}
+
+.calendar-payment-amount {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475268;
+    overflow-wrap: anywhere;
+}
+
+/* Payment status */
+
+.calendar-payment-status {
+    width: fit-content;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.calendar-payment.paid {
+    background: #eaf8f1;
+    border-left-color: #16a36a;
+}
+
+.calendar-payment-status.paid {
+    color: #16875c;
+    background: #d5f2e3;
+}
+
+.calendar-payment.upcoming {
+    background: #fff6e9;
+    border-left-color: #dc963b;
+}
+
+.calendar-payment-status.upcoming {
+    color: #b97822;
+    background: #ffebcc;
+}
+
+.calendar-payment.overdue {
+    background: #fff0f0;
+    border-left-color: #e05252;
+}
+
+.calendar-payment-status.overdue {
+    color: #c63e3e;
+    background: #ffdddd;
+}
+
+.calendar-payment.pending {
+    background: #f1f3f7;
+    border-left-color: #8992a3;
+}
+
+.calendar-payment-status.pending {
+    color: #687386;
+    background: #e3e7ed;
+}
+
+/* Calendar footer */
+
+.monthly-calendar-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 16px 25px;
+    border-top: 1px solid var(--border);
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #758095;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.paid-dot {
+    background: #16a36a;
+}
+
+.upcoming-dot {
+    background: #dc963b;
+}
+
+.overdue-dot {
+    background: #e05252;
+}
+
+.pending-dot {
+    background: #8992a3;
+}
+
+#monthlyCalendarCount {
+    color: #8992a3;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+.calendar-today-btn {
+    padding: 8px 14px;
+    background: #edf1ff;
+    border: 1px solid #dce4ff;
+    border-radius: 8px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.calendar-today-btn:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+}
+
+
+
+/* ==========================================
+   Clickable calendar dates
+========================================== */
+
+.calendar-day.has-payments {
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calendar-day.has-payments:hover {
+    background: #f0f4ff;
+    box-shadow: inset 0 0 0 1px #dce4ff;
+}
+
+.calendar-day.has-payments:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -2px;
+}
+
+
+/* ==========================================
+   Dividend payment model
+========================================== */
+
+.dividend-model[hidden] {
+    display: none;
+}
+
+.dividend-model {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(20, 29, 46, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+.dividend-model-content {
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    background: #ffffff;
+    border-radius: 16px;
+
+    box-shadow: 0 20px 60px rgba(20, 29, 46, 0.2);
+
+    animation: modelAppear 0.2s ease;
+}
+
+@keyframes modelAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Model heading */
+
+.dividend-model-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 24px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.dividend-model-header h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.dividend-model-header p {
+    margin: 7px 0 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.model-close-btn {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f5f7fb;
+    border: none;
+    border-radius: 8px;
+
+    color: #657086;
+    font-size: 23px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.model-close-btn:hover {
+    background: #edf1ff;
+    color: var(--blue);
+}
+
+
+/* Payment list */
+
+.model-dividend-payments {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 20px 24px 24px;
+}
+
+.model-payment-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 16px;
+
+    background: #fafbfd;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+
+/* Stock identity */
+
+.model-stock-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.model-stock-ticker {
+    font-size: 14px;
+    font-weight: 700;
+    color: #273b66;
+}
+
+.model-company-name {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+
+/* Payment amount */
+
+.model-payment-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.model-payment-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+.model-payment-amount {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    white-space: nowrap;
+}
+
+
+/* Payment status */
+
+.model-status-badge {
+    padding: 6px 9px;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.model-status-badge.paid {
+    color: #16875c;
+    background: #e8f8f0;
+}
+
+.model-status-badge.upcoming {
+    color: #b97822;
+    background: #fff3e5;
+}
+
+.model-status-badge.overdue {
+    color: #c63e3e;
+    background: #fff0f0;
+}
+
+.model-status-badge.pending {
+    color: #687386;
+    background: #f1f3f7;
+}
+
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+    .income-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .payment-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .dividend-page {
+        width: 96%;
+        margin-top: 90px;
+        padding: 0 5px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+    }
+
+    .income-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .income-card {
+        padding: 15px;
+    }
+
+    .income-card h2 {
+        font-size: 21px;
+    }
+
+    .payment-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .payment-stat {
+        padding: 13px;
+        gap: 9px;
+    }
+
+    .payment-stat h3 {
+        font-size: 17px;
+    }
+
+    .calendar-heading {
+        padding: 18px;
+        gap: 10px;
+    }
+
+    .calendar-footer {
+        padding: 14px 18px;
+    }
+
+        .monthly-calendar-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .calendar-navigation {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .monthly-calendar-content {
+        padding: 15px;
+    }
+
+    .monthly-calendar-footer {
+        padding: 15px 18px;
+    }
+
+    .calendar-legend {
+        gap: 12px;
+    }
+
+        .dividend-model {
+        padding: 12px;
+    }
+
+    .dividend-model-header {
+        padding: 20px;
+    }
+
+    .model-dividend-payments {
+        padding: 15px;
+    }
+
+    .model-payment-card {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+
+}
+
+@media (max-width: 400px) {
+    .income-grid,
+    .payment-stats {
+        grid-template-columns: 1fr;
+    }
 }

@@ -1,151 +1,274 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Portfolio</title>
-    <script src="Portfolio.js" defer></script>
-    <script src="../Sidebar/Sidebar.js" defer></script>
-    <script src="DividendTracker.js" defer></script>
-    <link rel="stylesheet" href="Portfolio.css">
-    <link rel="stylesheet" href="../Sidebar/Sidebar.css">
-    <link rel="stylesheet" href="Edit.css">
-    <link rel="stylesheet" href="addStock.css">
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            fetch("../Sidebar/Sidebar.html")
-                .then(response => response.text())
-                .then(data => {
-                    document.getElementById("sidebar").innerHTML = data;
-                    const link = document.createElement("link");
-                    document.head.appendChild(link);
-                });
-        });
-    </script>
-    <style>
-        h2 {
-            text-align: center;
-        }
-    </style>
+
+    <title>My Portfolio | Dividend Tracker</title>
+
+    <script src="js/sidebar.js" defer></script>
+    <script src="js/Portfolio.js" defer></script>
+    <script src="js/DividendTracker.js" defer></script>
+
+    <link rel="stylesheet" href="design/Portfolio.css">
+    <link rel="stylesheet" href="design/Edit.css">
+    <link rel="stylesheet" href="design/addStock.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    
 </head>
+
 <body>
+
 <div id="sidebar"></div>
 
-<header>
-    <select id="selectPortfolio">
+<main class="portfolio-main">
 
-    </select>
-    <button id="newPortfolio" onclick="openAddPortfolio()">+</button>
-</header>
+    <!-- Page Header -->
+   <!-- Top Navigation Bar -->
+    <header class="portfolio-topbar">
 
-<div class="content1">
-<h2>Portfolio Summary</h2>
-<table id="summaryTable">
-    <thead>
-    <tr>
-        <th>Total Invested</th>
-        <th>Total Value</th>
-        <th>Unrealised Gain/Loss</th>
-        <th>Percentage Gain/Loss</th>
-        <th>Yearly Dividend Income</th>
-        <th>Daily change ($)</th>
-        <th>Daily change (%)</th>
-    </tr>
-    </thead>
-    <tbody>
-   
-    </tbody>
-</table>
-</div>
+        <div class="topbar-spacer"></div>
 
-<div class="content2">
-    <button class="add-btn" id="addStock-Btn" onclick="openAddStock()">Add stocks</button>
-    <h2>Stock Table</h2>
-    <table id="stocksTable">
-    <thead>
-    <tr>
-        <th>Ticker</th>
-        <th>Stock Name</th>
-        <th>Cost Per Share</th>
-        <th>Stock Quantity</th>
-        <th>Current Price</th>
-        <th>Dividend Frequency</th>
-        <th>DRIP</th>
-        <th>Total Dividend</th>
-        <th>Total Value</th>
-        <th>Total Invested</th>
-        <th>Return</th>
-        <th>Gain/Loss</th>
-        <th>Today ($)</th>
-        <th>Today (%)</th>
-        <th>Actions</th>
-    </tr>
-    </thead>
-    <tbody>
+        <div class="portfolio-controls">
+
+            <div class="portfolio-select-wrapper">
+                <label for="selectPortfolio">Active portfolio</label>
+                <select id="selectPortfolio"></select>
+            </div>
+
+            <button id="newPortfolio"
+                    class="new-portfolio-btn"
+                    onclick="openAddPortfolio()">
+                <span>+</span> New Portfolio
+            </button>
+
+        </div>
+
+        <div class="topbar-spacer"></div>
+
+    </header>
+
+    <!-- Page Heading -->
+    <section class="page-heading">
+
+        <span class="eyebrow">INVESTMENT OVERVIEW</span>
+
+        <h1>My Portfolio</h1>
+
+        <p>Track your investments, performance and dividend income.</p>
+
+    </section>
+
+
     
-    </tbody>
-    </table>
-    <div class="pagination">
-        <button id="back-btn">Back</button>
-        <span id="pageInfo"></span>
-        <button id="next-btn">Next</button>
+
+    <!-- Portfolio Summary -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Portfolio Overview</h2>
+                <p>Your portfolio's current financial position.</p>
+            </div>
+        </div>
+
+        <div id="summaryCards" class="summary-grid">
+
+            <!-- Populated through Portfolio.js -->
+
+        </div>
+
+    </section>
+
+
+    <!-- Stock Holdings -->
+    <section class="dashboard-section holdings-section">
+
+        <div class="holdings-header">
+
+            <div>
+                <h2>Your Holdings</h2>
+                <p>Manage and monitor your individual stock investments.</p>
+            </div>
+
+            <button class="add-btn"
+                    id="addStock-Btn"
+                    onclick="openAddStock()">
+                <span>+</span> Add stock
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table id="stocksTable">
+
+                <thead>
+                    <tr>
+                        <th>Ticker</th>
+                        <th>Stock Name</th>
+                        <th>Cost Per Share</th>
+                        <th>Stock Quantity</th>
+                        <th>Current Price</th>
+                        <th>Dividend Frequency</th>
+                        <th>DRIP</th>
+                        <th>Total Dividend</th>
+                        <th>Total Value</th>
+                        <th>Total Invested</th>
+                        <th>Return</th>
+                        <th>Today</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody></tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Table Footer -->
+        <div class="table-footer">
+
+            <div class="pagination">
+
+                <button id="back-btn" class="pagination-btn">
+                    &larr; Previous
+                </button>
+
+                <span id="pageInfo"></span>
+
+                <button id="next-btn" class="pagination-btn">
+                    Next &rarr;
+                </button>
+
+            </div>
+
+            <div class="rows-selector">
+
+                <label for="rowsPerPage">Rows per page</label>
+
+                <select id="rowsPerPage">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                    <option value="25">25</option>
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- Edit Stock Model -->
+<div id="editModel" class="model">
+
+    <div class="model-content">
+
+        <span class="close" onclick="closeEditModel()">&times;</span>
+
+        <div class="model-heading">
+            <span class="model-icon">✎</span>
+            <h2>Edit Stock</h2>
+            <p>Update your investment details.</p>
+        </div>
+
+        <label for="editShares">Shares Owned</label>
+        <input type="number" id="editShares" min="0" step="any">
+
+        <label for="editPrice">Average Price Per Share ($)</label>
+        <input type="number" id="editPrice" min="0" step="any">
+
+        <button id="addEdited-Bn" onclick="editRow()">
+            Save Changes
+        </button>
+
     </div>
-    <div id="bn_button">
-        <label for="rowsPerPage">Rows Per Page: </label>
-        <select id="rowsPerPage">
-            <option value="5">5</option>
-            <option value="10" selected>10</option>
-            <option value="15">15</option>
-            <option value="20">20</option>
-            <option value="25">25</option>
-        </select>
-    </div>
+
 </div>
 
-<div id="editModal" class="modal">
-    <div class="modal-content">
-        <span class="close" onclick="closeEditModal()">&times;</span>
-        <h2>Edit Stock</h2>
-        <label for="editShares">Shares Owned:</label>
-        <input type="number" id="editShares">
 
-        <label for="editPrice">Avg Price per Share ($):</label>
-        <input type="number" id="editPrice">
-
-        <button id="addEdited-Bn" onclick="editRow()">Save</button>
-    </div>
-</div>
-
+<!-- Add Stock Model -->
 <div id="addStock" class="stock">
+
     <div class="stock-content">
-        <span class="close" onclick="closeStockModal()">&times;</span>
 
-        <label>Stock ticker:
-            <input type="text" id="tickerSymbol" placeholder="Ex: MSFT" required>
-        </label>
+        <span class="close" onclick="closeStockModel()">&times;</span>
 
-        <label>Stock Price:
-            <input type="number" id="theStockPrice" placeholder="Ex: 100$" required>
-        </label>
+        <div class="model-heading">
+            <span class="model-icon">+</span>
+            <h2>Add Stock</h2>
+            <p>Add a new investment to your portfolio.</p>
+        </div>
 
-        <label>How many shares:
-            <input type="number" id="shares" placeholder="Ex: 5" required>
-        </label>
+        <label for="tickerSymbol">Stock Ticker</label>
+        <input type="text"
+               id="tickerSymbol"
+               placeholder="e.g. MSFT"
+               required>
 
-        <button id="addPortfolio-Btn" onclick="sendData()">Add</button>
+        <label for="theStockPrice">Purchase Price ($)</label>
+        <input type="number"
+               id="theStockPrice"
+               placeholder="e.g. 100"
+               min="0"
+               step="any"
+               required>
+
+        <label for="shares">Number of Shares</label>
+        <input type="number"
+               id="shares"
+               placeholder="e.g. 5"
+               min="0"
+               step="any"
+               required>
+
+        <button id="addPortfolio-Btn" onclick="sendData()">
+            Add Investment
+        </button>
+
     </div>
+
 </div>
 
-<div id="addPortfolio" class="portfolio">
-    <div class="portfolio-content">
-        <span class="close" onclick="closePortfolioModal()">&times;</span>
-        
-        <label>Portfolio Name:
-            <input type="text" id="portfolioName" placeholder="Ex: Dividend Stocks" required>
-        </label>
 
-        <button id="addNewPortfolio-Btn" onclick="createPortfolio()">add</button>
+<!-- Create Portfolio Model -->
+<div id="addPortfolio" class="portfolio">
+
+    <div class="portfolio-content">
+
+        <span class="close" onclick="closePortfolioModel()">&times;</span>
+
+        <div class="model-heading">
+            <span class="model-icon">+</span>
+            <h2>Create Portfolio</h2>
+            <p>Create a new portfolio to organize your investments.</p>
+        </div>
+
+        <label for="portfolioName">Portfolio Name</label>
+
+        <input type="text"
+               id="portfolioName"
+               placeholder="e.g. Dividend Stocks"
+               required>
+
+        <button id="addNewPortfolio-Btn" onclick="createPortfolio()">
+            Create Portfolio
+        </button>
+
     </div>
+
 </div>
 
 </body>

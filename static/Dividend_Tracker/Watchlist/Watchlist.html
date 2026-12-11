@@ -3,57 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Watchlist</title>
-    <script src="../Sidebar/Sidebar.js" defer></script>
-    <link rel="stylesheet" href="../Sidebar/Sidebar.css">
-    <link rel="stylesheet" href="Watchlist.css">
-    <script src="Watchlist.js" defer></script>
 
+    <title>Watchlist | Dividend Tracker</title>
+
+    <link rel="stylesheet" href="Watchlist.css">
+    <script src="js/Watchlist.js" defer></script>
+    <script src="js/sidebar.js" defer></script>
 </head>
+
 <body>
+
 <div id="sidebar"></div>
 
-<header class="main-header">
-    
-</header>
+<header class="main-header"></header>
 
-<div class="content">
-    <h2>Watchlist</h2>
-    <table id="watchlistTable">
-        <thead>
-        <tr>
-            <th>Ticker Symbol</th>
-            <th>Stock Name</th>
-            <th>Price ($)</th>
-            <th>Change ($)</th>
-            <th>Change (%)</th>
-            <th>52 Week Low - High</th>
-            <th>Dividend Yield</th>
-            <th>P/E</th>
-            <th>Market Cap</th>
-            <th>Delete</th>
-        </tr>
-        </thead>
-        <tbody>
-            <!--Watchlist table will be here-->
-        </tbody>
-    </table>
+<main class="watchlist-page">
 
-    <div class="pagination">
-        <button id="back-btn">Back</button>
-        <span id="pageInfo"></span>
-        <button id="next-btn">Next</button>
-    </div>
-    <div style="text-align: right; margin-bottom: 10px;">
-        <label for="rowsPerPage">Rows Per Page: </label>
-        <select id="rowsPerPage">
-            <option value="5">5</option>
-            <option value="10" selected>10</option>
-            <option value="15">15</option>
-            <option value="20">20</option>
-            <option value="25">25</option>
-        </select>
-    </div>
-</div>
+    <section class="page-heading">
+        <div>
+            <div class="eyebrow">MY INVESTMENTS</div>
+            <h1>Watchlist</h1>
+            <p>Track your favorite stocks and monitor their performance.</p>
+        </div>
+
+        <div class="stock-count">
+            <span class="count-indicator"></span>
+            <span id="stockCount">0 stocks tracked</span>
+        </div>
+    </section>
+
+    <!-- Summary cards -->
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <div class="summary-top">
+                <span>Total stocks</span>
+                <div class="summary-icon blue">
+                    <i class="icon-placeholder">▤</i>
+                </div>
+            </div>
+            <h2 id="totalStocks">--</h2>
+            <span class="summary-description">Stocks in your watchlist</span>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-top">
+                <span>Gainers</span>
+                <div class="summary-icon green">↗</div>
+            </div>
+            <h2 id="gainers">--</h2>
+            <span class="summary-description">On the current page</span>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-top">
+                <span>Decliners</span>
+                <div class="summary-icon red">↘</div>
+            </div>
+            <h2 id="decliners">--</h2>
+            <span class="summary-description">On the current page</span>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-top">
+                <span>Average dividend yield</span>
+                <div class="summary-icon purple">%</div>
+            </div>
+            <h2 id="averageYield">--</h2>
+            <span class="summary-description">On the current page</span>
+        </div>
+
+    </section>
+
+    <!-- Watchlist table -->
+    <section class="watchlist-container">
+
+        <div class="table-heading">
+            <div>
+                <h2>Your stocks</h2>
+                <p>Monitor prices, valuation and dividend performance.</p>
+            </div>
+
+            <div class="table-meta">
+                <span class="live-indicator"></span>
+                Market data
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table id="watchlistTable">
+
+                <thead>
+                    <tr>
+                        <th>STOCK</th>
+                        <th>PRICE</th>
+                        <th>CHANGE</th>
+                        <th>52W RANGE</th>
+                        <th>DIVIDEND YIELD</th>
+                        <th>P/E RATIO</th>
+                        <th>MARKET CAP</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                </tbody>
+
+            </table>
+
+            <div id="tableMessage" class="table-message">
+                Loading your watchlist...
+            </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="table-footer">
+
+            <div class="rows-selector">
+                <label for="rowsPerPage">Rows per page</label>
+
+                <select id="rowsPerPage">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                    <option value="25">25</option>
+                </select>
+            </div>
+
+            <div class="pagination">
+                <span id="pageInfo">Page 1 of 1</span>
+
+                <button id="back-btn" class="page-btn" disabled>
+                    &larr;
+                </button>
+
+                <button id="next-btn" class="page-btn" disabled>
+                    &rarr;
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
 </body>
 </html>

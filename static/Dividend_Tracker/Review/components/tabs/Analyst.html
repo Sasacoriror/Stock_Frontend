@@ -1,0 +1,50 @@
+<section id="analyst" style="display:none" class="tab-content" role="tabpanel" aria-labelledby="tab-analyst">
+        <div class="section-heading"><div><p class="eyebrow">WALL STREET EXPECTATIONS</p><h2>Analyst consensus</h2><p class="section-description">A snapshot of analyst price targets and recommendations.</p></div></div>
+        <div class="metric-grid analyst-metrics">
+          <article class="metric-card"><span>Current share price</span><strong data-analyst="current_price">--</strong></article>
+          <article class="metric-card"><span>Average price target</span><strong data-analyst="target_mean">--</strong></article>
+          <article class="metric-card"><span>Implied upside / downside</span><strong data-analyst="percentage_Gain">--</strong></article>
+          <article class="metric-card"><span>Analysts covering</span><strong data-analyst="analyst_count">--</strong></article>
+        </div>
+
+        <div class="analyst-layout">
+          <article class="panel target-panel">
+            <div class="panel-heading"><div><p class="eyebrow">PRICE TARGET RANGE</p><h3>Analyst price targets</h3></div></div>
+            <div class="target-range">
+              <div class="target-value"><span>Low</span><strong data-analyst="target_low">--</strong></div>
+              <div class="range-track"><div class="range-line"></div><span class="range-marker" id="targetMeanMarker"><span class="range-marker-label" id="targetMeanLabel">--</span></span><span class="range-current" id="currentPriceMarker"><span class="range-marker-label" id="currentPriceLabel">--</span></span></div>
+              <div class="target-value align-right"><span>High</span><strong data-analyst="target_high">--</strong></div>
+            </div>
+            <div class="range-legend"><span><i class="legend-dot mean-dot"></i> Mean target: <b data-analyst="target_mean">--</b></span><span><i class="legend-dot current-dot"></i> Current price: <b data-analyst="current_price">--</b></span></div>
+          </article>
+          <article class="panel consensus-panel">
+            <div class="panel-heading"><div><p class="eyebrow">OVERALL RATING</p><h3>Consensus signal</h3></div></div>
+            <div class="consensus-rating"><strong data-analyst="recommendation_key">--</strong><span>Recommendation</span></div>
+            <div class="consensus-detail"><span>Recommendation mean</span><strong data-analyst="recommendation_mean">--</strong></div>
+          </article>
+        </div>
+
+        <article class="panel distribution-panel">
+          <div class="panel-heading"><div><p class="eyebrow">RECOMMENDATION BREAKDOWN</p>
+            <h3>Analyst recommendation distribution</h3>
+            <p class="section-description">
+                How analysts are distributed across the five rating categories.
+                <span class="recommendation-total">
+                    <strong data-analyst="number_recommendations">--</strong>
+                    total recommendations
+                </span>
+            </p>
+          </div></div>
+          <div class="distribution-content">
+            <div class="donut-wrap"><canvas id="analystPieChart" aria-label="Analyst recommendation distribution chart"></canvas><div id="analystChartFallback" class="chart-fallback">Recommendation breakdown is not available from the current API response.</div></div>
+            <div class="chart-legend" id="analystChartLegend">
+              <p><span class="legend-swatch strong-buy"></span>Strong Buy <b data-count="strongBuy">—</b></p>
+              <p><span class="legend-swatch buy"></span>Buy <b data-count="buy">—</b></p>
+              <p><span class="legend-swatch hold"></span>Hold <b data-count="hold">—</b></p>
+              <p><span class="legend-swatch sell"></span>Sell <b data-count="sell">—</b></p>
+              <p><span class="legend-swatch strong-sell"></span>Strong Sell <b data-count="strongSell">—</b></p>
+            </div>
+          </div>
+        </article>
+        <p class="data-disclaimer">Analyst estimates and recommendations are third-party opinions, not guarantees of future performance.</p>
+      </section>

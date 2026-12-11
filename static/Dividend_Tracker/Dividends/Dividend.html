@@ -1,56 +1,304 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dividends</title>
-    <script src="../Sidebar/Sidebar.js" defer></script>
-    <link rel="stylesheet" href="../Sidebar/Sidebar.css">
-    <script src="Dividend.js" defer></script>
+
+    <title>Dividends | Dividend Tracker</title>
     <link rel="stylesheet" href="Dividend.css">
+    <script src="Dividend.js" defer></script>
+    <script src="sidebar.js" defer></script>
 </head>
+
 <body>
-<div id="sidebar"></div>
 
-<header class="main-header">
-    
-</header>
+    <div id="sidebar"></div>
 
-<div class="content">
-    <h2>Dvidends</h2>
-    <table id="dividendTable">
-        <thead>
-        <tr>
-            <th>Annual Dividend</th>
-            <th>Monthly Dividend</th>
-            <th>Daily Dividend</th>
-            <th>Hourly Dividend</th>
-            <th>Yield of Cost</th>
-        </tr>
-        </thead>
-        <tbody>
-            <!--Watchlist table will be here-->
-        </tbody>
-    </table>
+    <header class="main-header"></header>
 
-    <h2>Dvidend calender</h2>
-    <table id="dividendCalender">
-        <thead>
-        <tr>
-            <th>Ticker</th>
-            <th>Company Name</th>
-            <th>Ex Date</th>
-            <th>Payment Date</th>
-            <th>Frequency</th>
-            <th>Yield</th>
-            <th>Dividend payment</th>
-            <th>Is Paid ?</th>
-        </tr>
-        </thead>
-        <tbody>
-            <!--Watchlist table will be here-->
-        </tbody>
-    </table>
-</div>
+    <main class="dividend-page">
+
+        <!-- Page heading -->
+
+        <section class="page-heading">
+            <div>
+                <div class="eyebrow">INCOME OVERVIEW</div>
+                <h1>Dividends</h1>
+                <p>Track your dividend income and keep an overview of upcoming payments.</p>
+            </div>
+
+            <div class="income-badge">
+                <span class="income-indicator"></span>
+                Dividend overview
+            </div>
+        </section>
+
+
+        <!-- Dividend income overview -->
+
+        <section class="income-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Dividend income</h2>
+                    <p>Understand how much your investments generate over time.</p>
+                </div>
+            </div>
+
+            <div class="income-grid">
+
+                <div class="income-card annual-card">
+                    <div class="income-card-top">
+                        <span>Annual income</span>
+                        <div class="income-icon green">$</div>
+                    </div>
+
+                    <h2 id="annualDividend">--</h2>
+                    <span class="income-description">Estimated yearly dividends</span>
+                </div>
+
+
+                <div class="income-card">
+                    <div class="income-card-top">
+                        <span>Monthly income</span>
+                        <div class="income-icon blue">↻</div>
+                    </div>
+
+                    <h2 id="monthlyDividend">--</h2>
+                    <span class="income-description">Estimated monthly dividends</span>
+                </div>
+
+
+                <div class="income-card">
+                    <div class="income-card-top">
+                        <span>Daily income</span>
+                        <div class="income-icon purple">◷</div>
+                    </div>
+
+                    <h2 id="dailyDividend">--</h2>
+                    <span class="income-description">Estimated daily dividends</span>
+                </div>
+
+
+                <div class="income-card">
+                    <div class="income-card-top">
+                        <span>Hourly income</span>
+                        <div class="income-icon orange">◴</div>
+                    </div>
+
+                    <h2 id="hourlyDividend">--</h2>
+                    <span class="income-description">Estimated hourly dividends</span>
+                </div>
+
+
+                <div class="income-card yield-card">
+                    <div class="income-card-top">
+                        <span>Yield on cost</span>
+                        <div class="income-icon teal">%</div>
+                    </div>
+
+                    <h2 id="yieldOnCost">--</h2>
+                    <span class="income-description">Dividend yield based on purchase cost</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Payment statistics -->
+
+        <section class="payment-stats">
+
+            <div class="payment-stat">
+                <div class="stat-icon blue">▤</div>
+                <div>
+                    <span>Total payments</span>
+                    <h3 id="totalPayments">--</h3>
+                </div>
+            </div>
+
+
+            <div class="payment-stat">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <span>Payments received</span>
+                    <h3 id="paidPayments">--</h3>
+                </div>
+            </div>
+
+
+            <div class="payment-stat">
+                <div class="stat-icon orange">◷</div>
+                <div>
+                    <span>Upcoming payments</span>
+                    <h3 id="upcomingPayments">--</h3>
+                </div>
+            </div>
+
+
+            <div class="payment-stat">
+                <div class="stat-icon purple">$</div>
+                <div>
+                    <span>Upcoming income</span>
+                    <h3 id="upcomingIncome">--</h3>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Dividend calendar -->
+
+        <section class="calendar-container">
+
+            <div class="calendar-heading">
+
+                <div>
+                    <div class="eyebrow">PAYMENT TRACKER</div>
+                    <h2>Dividend payment calendar</h2>
+                    <p>Monitor dividend announcements and payment dates.</p>
+                </div>
+
+                <div class="calendar-count">
+                    <span id="calendarCount">0 payments</span>
+                </div>
+
+            </div>
+
+
+            <!-- Calendar table -->
+
+            <div class="table-wrapper">
+
+                <table id="dividendCalender">
+
+                    <thead>
+                        <tr>
+                            <th>STOCK</th>
+                            <th>EX-DIVIDEND DATE</th>
+                            <th>PAYMENT DATE</th>
+                            <th>FREQUENCY</th>
+                            <th>DIVIDEND YIELD</th>
+                            <th>PAYMENT</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+                <div id="calendarMessage" class="table-message">
+                    Loading dividend payments...
+                </div>
+
+            </div>
+
+
+            <div class="calendar-footer">
+                <span>Dividend payments are based on your available investment data.</span>
+            </div>
+
+        </section>
+
+
+        <!-- Monthly dividend payment calendar -->
+
+        <section class="monthly-calendar-container">
+
+            <div class="monthly-calendar-heading">
+
+                <div>
+                    <div class="eyebrow">PAYMENT SCHEDULE</div>
+                    <h2>Monthly payment calendar</h2>
+                    <p>View your dividend payments by date and track their status.</p>
+                </div>
+
+                <div class="calendar-navigation">
+                    <button id="previousMonth" class="calendar-nav-btn" aria-label="Previous month">
+                        &#8249;
+                    </button>
+
+                    <span id="currentMonth">December 2026</span>
+
+                    <button id="nextMonth" class="calendar-nav-btn" aria-label="Next month">
+                        &#8250;
+                    </button>
+
+                    <button id="todayButton" class="calendar-today-btn">
+                        Today
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="monthly-calendar-content">
+
+                <div class="calendar-weekdays">
+                    <div>MON</div>
+                    <div>TUE</div>
+                    <div>WED</div>
+                    <div>THU</div>
+                    <div>FRI</div>
+                    <div>SAT</div>
+                    <div>SUN</div>
+                </div>
+
+                <div id="monthlyCalendarGrid" class="monthly-calendar-grid">
+                </div>
+
+            </div>
+
+            <div class="monthly-calendar-footer">
+
+                <div class="calendar-legend">
+                    <span><i class="legend-dot paid-dot"></i> Paid</span>
+                    <span><i class="legend-dot upcoming-dot"></i> Upcoming</span>
+                    <span><i class="legend-dot overdue-dot"></i> Overdue</span>
+                    <span><i class="legend-dot pending-dot"></i> Pending</span>
+                </div>
+
+                <span id="monthlyCalendarCount">0 payments this month</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Dividend payment model -->
+
+        <div id="dividendModel" class="dividend-model" hidden>
+
+            <div class="dividend-model-content">
+
+                <div class="dividend-model-header">
+
+                    <div>
+                        <div class="eyebrow">PAYMENT DETAILS</div>
+                        <h2 id="modelPaymentDate">December 4, 2026</h2>
+                        <p>Dividend payments scheduled for this date.</p>
+                    </div>
+
+                    <button id="closeDividendModel"
+                            class="model-close-btn"
+                            aria-label="Close model">
+                        &times;
+                    </button>
+
+                </div>
+
+                <div id="modelDividendPayments" class="model-dividend-payments">
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
 </body>
 </html>

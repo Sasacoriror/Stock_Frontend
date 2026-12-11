@@ -1,44 +1,449 @@
-/* Sidebar default hidden (collapsed) */
+
+/* =========================================
+   SIDEBAR - DESIGN SYSTEM
+========================================= */
+
+:root {
+    --sidebar-bg: #101827;
+    --sidebar-border: rgba(255, 255, 255, 0.07);
+
+    --sidebar-text: #a0aec0;
+    --sidebar-muted: #64748b;
+    --sidebar-heading: #64748b;
+
+    --sidebar-hover: rgba(255, 255, 255, 0.055);
+
+    --sidebar-accent: #3b82f6;
+    --sidebar-accent-bg: rgba(59, 130, 246, 0.13);
+
+    --sidebar-width: 265px;
+    --sidebar-transition: 0.28s ease;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
 .sidenav {
     position: fixed;
     top: 0;
     left: 0;
-    width: 220px;
-    height: 100%;
-    background: #222;
-    padding-top: 20px;
-    transform: translateX(-100%);   /* Hidden off-screen */
-    transition: transform 0.3s ease;
+
+    width: var(--sidebar-width);
+    height: 100vh;
+    height: 100dvh;
+
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--sidebar-border);
+
+    display: flex;
+    flex-direction: column;
+
+    transform: translateX(-100%);
+    transition: transform var(--sidebar-transition);
+
     z-index: 3000;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
 }
 
-/* When open */
 .sidenav.open {
     transform: translateX(0);
 }
 
-.toggle-btn {
-    position: fixed;
-    top: 1%;
-    left: 1%;
-    font-size: 170%;
-    background: transparent;
-    border: none;
-    color: white;
-    cursor: pointer;
-    z-index: 4000;   
+/* Scrollbar */
+
+.sidenav::-webkit-scrollbar {
+    width: 4px;
 }
 
+.sidenav::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
 
-.menu a {
-    display: block;
-    color: white;
-    margin-top: 15%;
-    padding: 5% 10%;
+/* =========================================
+   HEADER / BRAND
+========================================= */
+
+.sidebar-header {
+    height: 82px;
+    min-height: 82px;
+
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--sidebar-border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
     text-decoration: none;
 }
 
-.menu a.selected {
-    background: #444;
-    border-left: 4px solid #4aa3ff;
+.brand-icon {
+    width: 39px;
+    height: 39px;
+
+    background: var(--sidebar-accent-bg);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+
+    border-radius: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #60a5fa;
+}
+
+.brand-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.brand-name {
+    color: #f8fafc;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.brand-subtitle {
+    color: #64748b;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.close-btn {
+    display: none;
+
+    background: transparent;
+    border: none;
+
+    color: #94a3b8;
+    font-size: 27px;
+
+    cursor: pointer;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.menu {
+    flex: 1;
+    padding: 24px 14px;
+}
+
+.nav-section {
+    margin-bottom: 30px;
+}
+
+.section-label {
+    display: block;
+
+    padding: 0 12px;
+    margin-bottom: 11px;
+
+    color: var(--sidebar-heading);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
+
+.nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 46px;
+    padding: 0 12px;
+    margin-bottom: 4px;
+
+    color: var(--sidebar-text);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+
+    box-sizing: border-box;
+}
+
+.nav-link > svg:first-child {
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+
+    opacity: 0.85;
+}
+
+.nav-link span:not(.nav-badge) {
+    flex: 1;
+}
+
+.nav-link:hover {
+    background: var(--sidebar-hover);
+    color: #f8fafc;
+
+    transform: translateX(3px);
+}
+
+/* Active link */
+
+.nav-link.active {
+    color: #60a5fa;
+    background: var(--sidebar-accent-bg);
+
+    font-weight: 600;
+}
+
+.nav-link.active > svg:first-child {
+    opacity: 1;
+}
+
+.nav-link.active::before {
+    content: "";
+
+    position: absolute;
+    left: -14px;
+    top: 9px;
+    bottom: 9px;
+
+    width: 3px;
+
+    background: var(--sidebar-accent);
+    border-radius: 0 4px 4px 0;
+}
+
+/* Keyboard focus */
+
+.nav-link:focus-visible,
+.toggle-btn:focus-visible,
+.close-btn:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   BADGES AND EXTERNAL LINKS
+========================================= */
+
+.nav-badge {
+    font-size: 9px;
+    font-weight: 700;
+
+    padding: 3px 7px;
+
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.15);
+
+    border-radius: 5px;
+}
+
+.external-icon {
+    width: 13px;
+    height: 13px;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    opacity: 0.45;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.sidebar-footer {
+    min-height: 55px;
+
+    border-top: 1px solid var(--sidebar-border);
+
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--sidebar-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.footer-indicator {
+    width: 7px;
+    height: 7px;
+
+    background: #22c55e;
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+}
+
+/* =========================================
+   TOGGLE BUTTON
+========================================= */
+
+.toggle-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #101827;
+    color: #e2e8f0;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    z-index: 4000;
+
+    transition: background 0.2s ease;
+}
+
+.toggle-btn:hover {
+    background: #1e293b;
+}
+
+.toggle-icon {
+    line-height: 1;
+}
+
+/* =========================================
+   OVERLAY
+========================================= */
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(2, 6, 23, 0.55);
+
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity var(--sidebar-transition),
+        visibility var(--sidebar-transition);
+
+    z-index: 2500;
+}
+
+.sidebar-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.sidebar-open {
+    overflow: hidden;
+}
+
+
+/* Prevent page-level CSS from hiding sidebar text */
+
+.sidenav,
+.sidenav * {
+    visibility: visible;
+}
+
+.sidenav .nav-link {
+    color: var(--sidebar-text);
+}
+
+.sidenav .nav-link > span:not(.nav-badge) {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: inherit;
+    font-size: 13px;
+    line-height: normal;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .sidenav {
+        width: min(285px, 85vw);
+    }
+
+    .close-btn {
+        display: block;
+    }
+
+    .toggle-btn {
+        top: 12px;
+        left: 12px;
+    }
+
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .sidenav,
+    .sidebar-overlay,
+    .nav-link,
+    .toggle-btn {
+        transition: none;
+    }
 }

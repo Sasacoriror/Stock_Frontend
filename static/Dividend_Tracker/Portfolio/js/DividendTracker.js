@@ -1,11 +1,20 @@
+//Opens the add stock pop-up
+
 function openAddStock() {
     document.getElementById("addStock").style.display = "block";
 }
+
+
+//////////////////////////////////////////////////////////////
+/////// Sends the data to the backend and correct portfolio
+//////////////////////////////////////////////////////////////
 
 async function sendData(){
     const stockTickerInn = document.getElementById("tickerSymbol").value.toUpperCase();
     let priceInn = document.getElementById("theStockPrice").value;
     let sharesInn = document.getElementById("shares").value;
+
+    // Checks for empty fields in the add stock pop-up
 
     if (!noEmptyFields(stockTickerInn, priceInn, sharesInn)){
         return;
@@ -29,26 +38,32 @@ async function sendData(){
         }
 
         await response.text();
-        console.log("Stock successfully added")
+        //console.log("Stock successfully added")
         emptyField();
-        closeStockModal()
+        closeStockModel()
         fetchStocks(IDs);
     }catch (error){
         alert(`Failed to send data: ${error.message}`)
     }
 }
 
-function closeStockModal(){
+// Closes the pop-up
+
+function closeStockModel(){
     document.getElementById("addStock").style.display = "none";
 }
 
+/*
 window.onclick = function(event) {
-    const modal = document.getElementById("addStock");
-    if (event.target === modal) {
+    const model = document.getElementById("addStock");
+    if (event.target === model) {
         emptyField();
-        closeStockModal();
+        closeStockModel();
     }
 };
+*/
+
+// Function to check for the empty fields
 
 function noEmptyFields(ticker, price, shares){
 
@@ -58,6 +73,8 @@ function noEmptyFields(ticker, price, shares){
     }
     return true;
 }
+
+// After adding the stocks bought, removes the inputs.
 
 function emptyField(){
     document.getElementById("tickerSymbol").value = "";

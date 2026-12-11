@@ -1,156 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Stock Dashboard</title>
-    <script src="Review.js" defer></script>
-    <script src="https://s3.tradingview.com/tv.js"></script>
-    <script src="Tab.js" defer></script>
-    <link rel="stylesheet" href="Review.css">
-    <script src="../Sidebar/Sidebar.js" defer></script>
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Research | MarketLab</title>
+
+  <!--
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  -->
+
+  <link rel="stylesheet" href="Review.css">
+
+  <script src="https://s3.tradingview.com/tv.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="js/main.js"></script>
 </head>
+
 <body>
-<div id="sidebar"></div>
 
-<header class="searchHeader">
-    <input type="text" id="stockInput" placeholder="Search stock...">
-    <button id="searchBtn" onclick="sendTicker()">Search</button>
-</header>
+  <!-- Sidebar: always available -->
+  <div id="sidebar"></div>
 
-<div class="content">
-    <h2>Stock Data</h2>
-    <table id="searchTable1">
-        <thead>
-        <tr>
-            <th>Ticker Symbol</th>
-            <th>Stock Name</th>
-            <th>current Stock Price</th>
-            <th>Days Change ($)</th>
-            <th>days Change (%)</th>
-            <th>Save to Watchlist</th>
-        </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-</div>
+  <!-- Landing page -->
+  <div id="searchLanding"></div>
 
-<div class="stockInformation">
-    <div class="dataMenu">
-        <div class="tab-item active" onclick="switchTab('summary')">Summary</div>
-        <div class="tab-item" onclick="switchTab('dividend')">Dividend</div>
-        <!--<div class="tab-item" onclick="switchTab('financials')">Financials</div>-->
-    </div>
+  <!-- Research application: hidden until stock search -->
+  <div id="researchApp" class="is-hidden">
 
-    <div class="tab-container">
+    <main class="page-shell">
+      <div id="reviewHeader"></div>
+      <div id="stockOverview"></div>
 
-        <div id="summary" class="tab-content" style="display:block;">
-            <div class="chart-box">
-                <h3>Stock Price Over Time</h3>
+      <section class="research-section">
+        <div id="tabNavigation"></div>
 
-                <div id="priceChart" 
-                    class="tradingview-widget-container">
-                </div>
-            </div>
-
-            <h3>Stock Price (Gain/Loss %)</h3>
-            <table id="priceGainLoss" class="priceGainLoss-view">
-                <thead>
-                    <tr><th> 1 Day</th><th>5 Days</th><th>1 Month</th><th>6 Months</th><th>Year To Date</th><th>1 Year</th><th>3 Years</th><th>5 Years</th><th>10 Years</th></tr>
-                </thead>
-                <tbody>
-
-                </tbody>
-            </table>
-
-            <h3>Stock Data</h3>
-            <div class="dividend-grid">
-                <div class="dividend-card"><h4>Trailing EPS</h4><p data-field="Trailing_EPS">--</p></div>
-                <div class="dividend-card"><h4>Forward EPS</h4><p data-field="Forward_EPS">--</p></div>
-                <div class="dividend-card"><h4>P/E</h4><p data-field="PE_Ratio">--</p></div>
-                <div class="dividend-card"><h4>Forward P/E</h4><p data-field="Forward_Pe">--</p></div>
-                <div class="dividend-card"><h4>Beta</h4><p data-field="Beta">--</p></div>
-                <div class="dividend-card"><h4>Market Cap</h4><p data-field="Market_Cap">--</p></div>
-            </div>
-
-            <h3>Analyst View</h3>
-            <table id="analyst" class="analyst-view">
-                <thead>
-                    <tr><th>Current Price</th><th>Target Low</th><th>Target Mean</th><th>Target High</th><th>percentage Gain/Loss (%)</th><th>Number of Analyst</th><th>Recommendation Mean</th><th>Recommendation Key</th></tr>
-                </thead>
-                <tbody>
-
-                </tbody>
-            </table>
-
-            <h3>Company Description</h3>
-            <div class="desc-box">
-                
-                <p data-field="Description_Of_Company">Description will appear here...</p>
-            </div>
+        <div id="tabContents">
+          <div id="summaryTabSlot"></div>
+          <div id="dividendTabSlot"></div>
+          <div id="analystTabSlot"></div>
         </div>
+      </section>
+    </main>
 
-        <div id="dividend" class="tab-content">
-            <h3>Dividend Information</h3>
-            <div class="dividend-grid">
-                <div class="dividend-card"><h4>Frequenzy</h4><p data-field="Frequenzy">--</p></div>
-                <div class="dividend-card"><h4>Latest Dividend Date</h4><p data-field="Latest_Dividend_Date">--</p></div>
-                <div class="dividend-card"><h4>Ex Dividend Date</h4><p data-field="Ex_Dividend_Date">--</p></div>
-                <div class="dividend-card"><h4>Annual Income</h4><p data-field="Annual_Income">--</p></div>
-                <div class="dividend-card"><h4>Latest Dividend Income</h4><p data-field="Quarterly_income">--</p></div>
-            </div>
+  </div>
 
-            <h3>Dividend CAGR</h3>
-            <table id="dividendCagr" class="dividend-Cagr">
-                <thead>
-                    <tr><th>1 year Dividend CAGR</th><th>3 year Dividend CAGR</th><th>5 year Dividend CAGR</th><th>10 year Dividend CAGR</th></tr>
-                </thead>
-                <tbody>
-
-                </tbody>
-            </table>
-
-            <h3>Dividend History</h3>
-            <table id="dividendTable" class="dividend-table">
-                <thead>
-                    <tr><th>Declared Date</th><th>Ex Dividend Date</th><th>Record Date</th><th>Payment Date</th><th>Frequenzy</th><th>Amount</th><th>Change</th></tr>
-                </thead>
-                <tbody>
-
-                </tbody>
-            </table>
-
-            <div class="pagination">
-                <button id="back-btn">Back</button>
-                <span id="pageInfo"></span>
-                <button id="next-btn">Next</button>
-            </div>
-            <div style="text-align: right; margin-bottom: 10px;">
-                <label for="rowsPerPage">Rows Per Page: </label>
-                <select id="rowsPerPage">
-                    <option value="5">5</option>
-                    <option value="10">10</option>
-                    <option value="15">15</option>
-                    <option value="20">20</option>
-                    <option value="25" selected>25</option>
-                </select>
-            </div>
-        </div>
-<!--
-        <div id="financials" class="tab-content">
-            <h3>Financial Overview</h3>
-            <div class="finance-grid">
-                <div class="finance-card"><h4>Revenue</h4><p>--</p></div>
-                <div class="finance-card"><h4>Net Income</h4><p>--</p></div>
-                <div class="finance-card"><h4>Debt</h4><p>--</p></div>
-                <div class="finance-card"><h4>Market Cap</h4><p>--</p></div>
-            </div>
-        </div>
-    -->
-        
-    </div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </body>
 </html>

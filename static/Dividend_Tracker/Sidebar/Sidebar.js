@@ -1,110 +1,146 @@
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
 
-    let links = [];
-    let selectedIndex = 0;
-    let typed = "";
-    let typeResetTimer = null;
+    const sidenav = document.getElementById("sidenav");
+    const toggleBtn = document.getElementById("sidebarToggle");
+    const closeBtn = document.getElementById("sidebarClose");
+    const overlay = document.getElementById("sidebarOverlay");
 
-    function activateSideBar(){
-        links = document.querySelectorAll('.menu a');
-        selectedIndex = 0;
-
-        links.forEach(link => link.classList.remove('selected'));
-
-        if (links.length > 0){
-            links[0].classList.add("selected");
-            links[0].scrollIntoView({behavior: "smooth", block: "nearest"});
-        }
+    if (!sidenav || !toggleBtn || !overlay) {
+        console.error("Sidebar elements were not found.");
+        return;
     }
 
+    const toggleIcon = toggleBtn.querySelector(".toggle-icon");
+    const links = [...sidenav.querySelectorAll(".nav-link")];
 
-    function toggleSidebar() {
-        const sidenav = document.getElementById("sidenav");
-        const isOpen = !sidenav.classList.contains("open");
+    // =====================================
+    // OPEN
+    // =====================================
 
-        sidenav.classList.toggle("open");
+    function openSidebar() {
 
-        if (isOpen){
-            activateSideBar();
-        }
+        sidenav.classList.add("open");
+        overlay.classList.add("visible");
+
+        toggleBtn.setAttribute("aria-expanded", "true");
+        toggleBtn.setAttribute("aria-label", "Close navigation");
+
+        if (toggleIcon) toggleIcon.textContent = "×";
+
+        document.body.classList.add("sidebar-open");
+
     }
 
-    window.toggleSidebar = toggleSidebar;
+    // =====================================
+    // CLOSE
+    // =====================================
+
+    function closeSidebar() {
+
+        sidenav.classList.remove("open");
+        overlay.classList.remove("visible");
+
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.setAttribute("aria-label", "Open navigation");
+
+        if (toggleIcon) toggleIcon.textContent = "☰";
+
+        document.body.classList.remove("sidebar-open");
+
+    }
+
+    // =====================================
+    // TOGGLE
+    // =====================================
+
+    toggleBtn.addEventListener("click", () => {
+
+        if (sidenav.classList.contains("open")) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+
+    });
+
+    // =====================================
+    // CLOSE BUTTON
+    // =====================================
+
+    if (closeBtn) {
+        closeBtn.addEventListener("click", closeSidebar);
+    }
+
+    // =====================================
+    // OVERLAY
+    // =====================================
+
+    overlay.addEventListener("click", closeSidebar);
+
+    // =====================================
+    // CLICK OUTSIDE
+    // =====================================
 
     document.addEventListener("click", (e) => {
-        const sidenav = document.getElementById("sidenav");
-        const toggle_btn = document.querySelector(".toggle-btn");
+
         if (!sidenav.classList.contains("open")) return;
+
         if (sidenav.contains(e.target)) return;
-        if (toggle_btn.contains(e.target)) return;
-        sidenav.classList.remove("open");
+        if (toggleBtn.contains(e.target)) return;
+
+        closeSidebar();
+
     });
 
-    
-    document.addEventListener('keydown', (e) => {
-        const sidenav = document.getElementById("sidenav");
+    // =====================================
+    // ESCAPE
+    // =====================================
 
-        if (e.key === "Enter" && !sidenav.classList.contains("open")){
-            toggleSidebar();
-            return;
+    document.addEventListener("keydown", (e) => {
+
+        if (e.key === "Escape" &&
+            sidenav.classList.contains("open")) {
+
+            closeSidebar();
+
         }
 
-        if (!sidenav.classList.contains("open")) return;
+    });
 
-        //if (sidenav.contains(e.target)) return;
+    // =====================================
+    // ACTIVE PAGE
+    // =====================================
 
-        //sidenav.classList.remove("open");
+    links.forEach(link => {
 
-        //if (links.length === 0) return;
+        const href = link.getAttribute("href");
 
-        if (e.key === "ArrowDown") {
-            links[selectedIndex].classList.remove("selected");
-            selectedIndex = (selectedIndex + 1) % links.length;
-            links[selectedIndex].classList.add("selected");
+        if (!href || href.startsWith("http")) return;
 
-            links[selectedIndex].scrollIntoView({
-                behavior: "smooth",
-                block: "nearest"
-            });
-            return;
-        } else if (e.key === "ArrowUp") {
-            links[selectedIndex].classList.remove("selected");
-            selectedIndex = (selectedIndex - 1 + links.length) % links.length;
-            links[selectedIndex].classList.add("selected");
+        try {
 
-            links[selectedIndex].scrollIntoView({
-                behavior: "smooth",
-                block: "nearest"
-            });
-            return;
-        } else if (e.key === "Enter"){
-            links[selectedIndex].click();
-            return;
-        } else if (e.key === "Escape"){
-            sidenav.classList.remove("open");
-            return;
-        } else if (e.key.length === 1 && e.key.match(/[a-z0-9]/i)) {
-            typed += e.key.toLowerCase();
+            const linkPath = new URL(
+                href,
+                window.location.href
+            ).pathname;
 
-            clearTimeout(typeResetTimer);
-            typeResetTimer = setTimeout(() => typed = "", 600);
+            if (window.location.pathname === linkPath) {
 
-            for (let i = 0; i < links.length; i++){
-                const text = links[i].innerText.trim().toLowerCase();
-                if (text.startsWith(typed)) {
-                    links[selectedIndex].classList.remove("selected");
-                    selectedIndex = i;
-                    links[selectedIndex].classList.add("selected");
+                link.classList.add("active");
+                link.setAttribute("aria-current", "page");
 
-                    links[selectedIndex].scrollIntoView({
-                        behavior: "smooth",
-                        block: "nearest"
-                    });
-                    break;
-                }
             }
+
+        } catch (error) {
+
+            console.warn("Could not resolve sidebar link:", href);
+
         }
+
     });
 
-});
+    console.log("Sidebar successfully initialized.");
+
+})();
+
 

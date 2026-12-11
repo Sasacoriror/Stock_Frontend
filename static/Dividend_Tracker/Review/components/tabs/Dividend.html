@@ -1,0 +1,72 @@
+<section id="dividend" style="display:none" class="tab-content" role="tabpanel" aria-labelledby="tab-dividend">
+        <div class="section-heading"><div><p class="eyebrow">INCOME PROFILE</p><h2>Dividend overview</h2></div></div>
+        <div class="metric-grid dividend-metrics">
+          <article class="metric-card"><span>Payment frequency</span><strong data-field="Frequenzy">--</strong></article>
+          <article class="metric-card"><span>Latest dividend date</span><strong data-field="Latest_Dividend_Date">--</strong></article>
+          <article class="metric-card"><span>Ex-dividend date</span><strong data-field="Ex_Dividend_Date">--</strong></article>
+          <article class="metric-card"><span>Annual dividend income</span><strong data-field="Annual_Income">--</strong></article>
+          <article class="metric-card"><span>Latest dividend</span><strong data-field="Quarterly_income">--</strong></article>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">GROWTH</p><h2>Dividend CAGR</h2></div><span class="section-note">Annualized dividend growth</span></div>
+        <div class="metric-grid cagr-grid" id="dividendCagrCards">
+          <article class="metric-card"><span>1-year CAGR</span><strong data-cagr="Dividend_Growth_1_year">--</strong></article>
+          <article class="metric-card"><span>3-year CAGR</span><strong data-cagr="Dividend_Growth_3_year">--</strong></article>
+          <article class="metric-card"><span>5-year CAGR</span><strong data-cagr="Dividend_Growth_5_year">--</strong></article>
+          <article class="metric-card"><span>10-year CAGR</span><strong data-cagr="Dividend_Growth_10_year">--</strong></article>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">DIVIDEND PERFORMANCE</p><h2>Dividend chart</h2><p class="section-description">Explore individual dividend payments or annual dividend totals over time.</p></div></div>
+        <section class="panel dividend-chart-panel" aria-label="Dividend chart">
+          <div class="dividend-chart-toolbar">
+            <div class="chart-mode-toggle" role="group" aria-label="Chart display mode">
+              <button type="button" class="chart-toggle active" data-chart-mode="payments" aria-pressed="true">Payment history</button>
+              <button type="button" class="chart-toggle" data-chart-mode="annual" aria-pressed="false">Annual totals</button>
+            </div>
+            <div class="chart-range-toggle" role="group" aria-label="Dividend chart time range">
+              <button type="button" class="range-toggle" data-chart-range="1" aria-pressed="false">1Y</button>
+              <button type="button" class="range-toggle" data-chart-range="3" aria-pressed="false">3Y</button>
+              <button type="button" class="range-toggle" data-chart-range="5" aria-pressed="false">5Y</button>
+              <button type="button" class="range-toggle" data-chart-range="10" aria-pressed="false">10Y</button>
+              <button type="button" class="range-toggle active" data-chart-range="all" aria-pressed="true">All</button>
+            </div>
+          </div>
+          <div class="dividend-chart-meta"><span id="dividendFrequencyLabel">Payment frequency: —</span><span id="dividendChartCount">No dividend payments loaded</span></div>
+          <div class="dividend-chart-wrap"><canvas id="dividendHistoryChart" aria-label="Dividend payment history chart"></canvas><p id="dividendChartEmpty" class="chart-empty" hidden>No dividend payments are available for this time range.</p></div>
+        </section>
+
+
+        <div class="section-heading"><div><p class="eyebrow">DISTRIBUTIONS</p><h2>Dividend history</h2></div></div>
+        <div class="panel table-panel">
+          <div class="table-scroll"><table id="dividendTable" class="data-table">
+            <thead><tr><th>Declared</th><th>Ex-dividend</th><th>Record date</th><th>Payment date</th><th>Frequency</th><th>Amount</th><th>Change</th></tr></thead><tbody></tbody>
+          </table></div>
+          <div class="table-footer"><div class="pagination"><button id="back-btn" type="button">← Previous</button><span id="pageInfo">Page 1</span><button id="next-btn" type="button">Next →</button></div>
+          <label class="rows-control">Rows <select id="rowsPerPage"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option></select></label></div>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">YIELD PERFORMANCE</p><h2>Dividend yield history</h2><p class="section-description">Track how the stock’s dividend yield has changed over the last five years.</p></div></div>
+        <section class="panel dividend-yield-panel" aria-label="Dividend yield history">
+          <div class="dividend-yield-toolbar">
+            <div class="yield-control-group">
+              <span class="yield-control-label">Calculation</span>
+              <div class="chart-mode-toggle" role="group" aria-label="Dividend yield calculation">
+                <button type="button" class="chart-toggle active" data-yield-calculation="ttm" aria-pressed="true">TTM yield</button>
+                <button type="button" class="chart-toggle" data-yield-calculation="annualized" aria-pressed="false">Annualized yield</button>
+              </div>
+            </div>
+            <div class="yield-control-group">
+              <span class="yield-control-label">Time range</span>
+              <div class="chart-range-toggle" role="group" aria-label="Dividend yield time range">
+                <button type="button" class="range-toggle" data-yield-range="1" aria-pressed="false">1Y</button>
+                <button type="button" class="range-toggle" data-yield-range="3" aria-pressed="false">3Y</button>
+                <button type="button" class="range-toggle active" data-yield-range="5" aria-pressed="true">5Y</button>
+              </div>
+            </div>
+          </div>
+          <div class="dividend-chart-meta"><span>Weekly historical observations</span><span id="dividendYieldChartMeta">Search for a stock to load dividend yield history</span></div>
+          <div class="dividend-yield-chart-wrap"><canvas id="dividendYieldHistoryChart" aria-label="Historical dividend yield chart"></canvas><p id="dividendYieldChartEmpty" class="chart-empty" hidden>No dividend yield observations are available for this time range.</p></div>
+        </section>
+
+        
+      </section>
